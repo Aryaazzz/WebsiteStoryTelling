@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalau Ga Ada Ayah, Arahnya Kemana?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usKNU8gohB5PBvTwT0n2CsE8IsC3DZ2MyalzWsFmSpkvURL9YZ5+I+hKlNclaA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #F4D35E 0%, #778DA9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <!-- Landing Page -->
+    <div id="landing" class="page fixed inset-0 min-h-screen w-full flex flex-col items-center justify-center overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <!-- Butterfly Animation -->
+        <div class="butterflies-container pointer-events-none">
+            <div class="butterfly" style="--delay: 0s; --duration: 15s;"><i class="fas fa-butterfly text-amber-300"></i></div>
+            <div class="butterfly" style="--delay: 2s; --duration: 18s;"><i class="fas fa-butterfly text-amber-200"></i></div>
+            <div class="butterfly" style="--delay: 4s; --duration: 20s;"><i class="fas fa-butterfly text-amber-400"></i></div>
+            <div class="butterfly" style="--delay: 6s; --duration: 22s;"><i class="fas fa-butterfly text-amber-300"></i></div>
+            <div class="butterfly" style="--delay: 8s; --duration: 19s;"><i class="fas fa-butterfly text-amber-200"></i></div>
+        </div>
+
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
+            <div class="absolute -bottom-8 right-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse animation-delay-2s"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Decorative Top Line -->
+            <div class="flex items-center justify-center gap-4 mb-12 opacity-60">
+                <div class="h-px w-12 bg-gradient-to-r from-transparent to-amber-400"></div>
+                <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Perjalanan Hidup</span>
+                <div class="h-px w-12 bg-gradient-to-l from-transparent to-amber-400"></div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold mb-4 leading-tight">
+                <span class="block text-slate-100">Kalau Ga Ada Ayah,</span>
+                <span class="block gradient-text mt-2">Arahnya Kemana?</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl text-slate-400 mb-12 leading-relaxed max-w-xl mx-auto">
+                Sebuah perjalanan emosional mencari makna, harapan, dan arah dalam kegelapan kehilangan
+            </p>
+
+            <!-- Features -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12 text-sm">
+                <div class="bg-slate-900/50 backdrop-blur p-4 rounded-lg border border-slate-800 hover:border-amber-400/50 transition">
+                    <div class="text-amber-400 text-2xl mb-2"><i class="fas fa-book-open"></i></div>
+                    <p class="text-slate-300">93+ Scenes</p>
+                    <p class="text-xs text-slate-500">Cerita penuh pilihan</p>
+                </div>
+                <div class="bg-slate-900/50 backdrop-blur p-4 rounded-lg border border-slate-800 hover:border-amber-400/50 transition">
+                    <div class="text-amber-400 text-2xl mb-2"><i class="fas fa-masks-theater"></i></div>
+                    <p class="text-slate-300">7+ Endings</p>
+                    <p class="text-xs text-slate-500">Jalan cerita berbeda</p>
+                </div>
+                <div class="bg-slate-900/50 backdrop-blur p-4 rounded-lg border border-slate-800 hover:border-amber-400/50 transition">
+                    <div class="text-amber-400 text-2xl mb-2"><i class="fas fa-hourglass-end"></i></div>
+                    <p class="text-slate-300">15-20 Min</p>
+                    <p class="text-xs text-slate-500">Per playthrough</p>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <button onclick="startStory()" class="px-8 py-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-400/50 transform hover:scale-105 transition duration-300">
+                    <i class="fas fa-play mr-2"></i>Mulai Cerita
+                </button>
+                <button onclick="toggleInfo()" class="px-8 py-3 border-2 border-slate-700 text-slate-100 font-semibold rounded-lg hover:border-slate-500 hover:bg-slate-900/50 transition duration-300">
+                    <i class="fas fa-circle-info mr-2"></i>Tentang Cerita
+                </button>
+            </div>
+
+            <!-- Footer Text -->
+            <p class="text-xs text-slate-500 mt-8"><i class="fas fa-exclamation-triangle mr-2"></i>Cerita mengandung tema emosional: kehilangan, duka, dan depresi</p>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <div class="flex flex-col items-center gap-2">
+                <span class="text-xs text-slate-500 uppercase tracking-widest">Tentang</span>
+                <svg class="w-5 h-5 text-slate-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="info-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-2xl max-w-lg w-full p-8 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-bold text-white"><i class="fas fa-book mr-3 text-amber-400"></i>Tentang Cerita</h2>
+                <button onclick="toggleInfo()" class="text-slate-400 hover:text-white text-2xl font-bold transition">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                <p>
+                    Cerita ini mengikuti perjalanan seorang remaja yang kehilangan ayahnya dan sedang mencari arah hidupnya. Pilihan Anda akan mempengaruhi jalan cerita dan ending yang akan Anda alami.
+                </p>
+                
+                <div class="border-l-2 border-amber-400 pl-4 py-2">
+                    <p class="font-semibold text-amber-400 mb-1"><i class="fas fa-masks-theater mr-2"></i>Tema Utama</p>
+                    <p>Kehilangan, pencarian identitas, harapan, trauma, healing, dan pertumbuhan personal</p>
+                </div>
+
+                <div class="border-l-2 border-amber-400 pl-4 py-2">
+                    <p class="font-semibold text-amber-400 mb-1"><i class="fas fa-clock mr-2"></i>Durasi</p>
+                    <p>Sekitar 15-20 menit untuk setiap playthrough</p>
+                </div>
+
+                <div class="border-l-2 border-blue-400 pl-4 py-2">
+                    <p class="font-semibold text-blue-400 mb-1"><i class="fas fa-triangle-exclamation mr-2"></i>Peringatan Konten</p>
+                    <p>Cerita ini mengandung tema-tema emosional seperti kehilangan, duka, depresi, dan trauma keluarga. Sangat disarankan untuk mereka yang siap berhadapan dengan emosi mendalam.</p>
+                </div>
+
+                <p class="text-xs text-slate-500 pt-4"><i class="fas fa-heart mr-2 text-amber-400"></i>Selamat menikmati pengalaman interaktif ini</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Page -->
+    <div id="story-page" class="page hidden fixed inset-0 min-h-screen w-full overflow-hidden transition-all duration-500" style="background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <div class="w-full h-full overflow-y-auto">
+            <div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto">
+                    <!-- Header -->
+                    <div class="flex items-center justify-between mb-8 sticky top-0 z-40 bg-slate-950/80 backdrop-blur py-4 px-4 rounded-lg">
+                        <button onclick="backToLanding()" class="flex items-center gap-2 px-4 py-2 text-slate-300 hover:text-amber-400 transition font-semibold">
+                            <i class="fas fa-arrow-left"></i>
+                            Kembali
+                        </button>
+                        
+                        <div class="flex items-center gap-4">
+                            <span id="chapter-display" class="text-sm font-semibold text-amber-400 px-3 py-1 bg-amber-400/10 rounded-full border border-amber-400/30">Bab 1</span>
+                            <div class="hidden sm:flex items-center gap-2">
+                                <div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="progress-fill" class="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="sound-toggle" onclick="toggleSound()" class="px-4 py-2 text-slate-300 hover:text-amber-400 transition font-semibold">
+                            <i class="fas fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Scene Content -->
+                    <div class="space-y-8">
+                        <!-- Scene Background -->
+                        <div id="scene-container" class="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-900/50 backdrop-blur">
+                            <div id="scene-image" class="w-full aspect-video bg-gradient-to-b from-slate-800 to-slate-950 flex items-center justify-center p-8 min-h-48">
+                                <p id="scene-description" class="text-center text-slate-400 italic text-lg"></p>
+                            </div>
+                        </div>
+
+                        <!-- Story Content Card -->
+                        <div class="bg-gradient-to-br from-slate-900/80 to-slate-950/80 border border-slate-800 rounded-xl p-6 sm:p-8 backdrop-blur">
+                            <!-- Narration -->
+                            <div id="narration" class="mb-6">
+                                <p id="narration-text" class="text-slate-200 leading-relaxed text-lg whitespace-pre-wrap"></p>
+                            </div>
+
+                            <!-- Dialog Box -->
+                            <div id="dialog-box" class="hidden mb-6 p-6 bg-slate-950/50 border-l-4 border-amber-400 rounded">
+                                <p id="character-name" class="text-amber-400 font-bold mb-2 text-sm uppercase tracking-wider"></p>
+                                <p id="dialog-text" class="text-slate-100 italic"></p>
+                            </div>
+
+                            <!-- Choices Container -->
+                            <div id="choices" class="space-y-3 mt-8"></div>
+
+                            <!-- Checkpoint -->
+                            <div id="checkpoint" class="hidden mt-8 p-6 bg-blue-950/30 border border-blue-400/30 rounded-lg text-center">
+                                <p id="checkpoint-question" class="text-slate-100 mb-4 font-semibold"></p>
+                                <button onclick="nextScene()" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
+                                    Lanjutkan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio (Hidden) -->
+        <audio id="ambient-sound" loop volume="0.3">
+            <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+        </audio>
+    </div>
+
+    <!-- Ending Page -->
+    <div id="ending-page" class="page hidden fixed inset-0 min-h-screen w-full overflow-hidden transition-all duration-500" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <div class="w-full h-full overflow-y-auto py-8">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Ending Content -->
+                <div class="text-center mb-12">
+                    <!-- Ending Badge -->
+                    <div class="inline-block mb-6">
+                        <div class="bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-bold px-6 py-2 rounded-full text-sm uppercase tracking-widest">
+                            <i class="fas fa-film mr-2"></i>Ending Tercapai
+                        </div>
+                    </div>
+
+                    <!-- Ending Title -->
+                    <h1 id="ending-title" class="text-5xl sm:text-6xl font-bold mb-6 gradient-text"></h1>
+
+                    <!-- Ending Content -->
+                    <div id="ending-text" class="bg-gradient-to-br from-slate-900/80 to-slate-950/80 border border-slate-800 rounded-xl p-8 mb-8 text-slate-300 leading-relaxed text-lg max-h-64 overflow-y-auto"></div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+                    <div class="bg-slate-900/50 backdrop-blur border border-slate-800 rounded-xl p-6 text-center hover:border-slate-700 transition">
+                        <p class="text-slate-500 text-sm mb-2 uppercase tracking-widest font-semibold"><i class="fas fa-hand-fist mr-2"></i>Total Pilihan</p>
+                        <p id="stat-choices" class="text-3xl font-bold gradient-text"></p>
+                    </div>
+                    <div class="bg-slate-900/50 backdrop-blur border border-slate-800 rounded-xl p-6 text-center hover:border-slate-700 transition">
+                        <p class="text-slate-500 text-sm mb-2 uppercase tracking-widest font-semibold"><i class="fas fa-timer mr-2"></i>Durasi Bermain</p>
+                        <p id="stat-time" class="text-3xl font-bold text-blue-400"></p>
+                    </div>
+                    <div class="bg-slate-900/50 backdrop-blur border border-slate-800 rounded-xl p-6 text-center hover:border-slate-700 transition">
+                        <p class="text-slate-500 text-sm mb-2 uppercase tracking-widest font-semibold"><i class="fas fa-check-circle mr-2"></i>Ending Type</p>
+                        <p id="stat-ending" class="text-3xl font-bold text-amber-400"></p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="startStory()" class="px-8 py-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-400/50 transform hover:scale-105 transition duration-300">
+                        <i class="fas fa-repeat mr-2"></i>Ulang Cerita
+                    </button>
+                    <button onclick="backToLanding()" class="px-8 py-3 border-2 border-slate-700 text-slate-100 font-semibold rounded-lg hover:border-slate-500 hover:bg-slate-900/50 transition duration-300">
+                        <i class="fas fa-arrow-left mr-2"></i>Kembali ke Awal
+                    </button>
+                </div>
+
+                <!-- Share Stats -->
+                <div class="mt-12 text-center text-sm text-slate-500">
+                    <p><i class="fas fa-heart mr-2 text-red-400"></i>Terima kasih telah memainkan cerita ini</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="story.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
