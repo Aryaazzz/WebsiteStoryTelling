@@ -30,6 +30,9 @@ Aku duduk di bangku yang sudah basah, membiarkan hujan membasahi wajahku. Terasa
 
 Tiba-tiba, ada suara.`,
         scene_description: 'Taman malam hari dengan hujan deras',
+        backgroundImage: 'images/download (2).jpg',
+        backgroundPosition: 'center',
+        backgroundSize: 'cover',
         characters: [
             { name: 'Nenek Tetangga', description: 'Seorang nenek tua yang melewati taman sambil memegang payung' }
         ],
@@ -1892,6 +1895,135 @@ Ibu menemukan aku dan langsung panik. Dia telepon ambulans.
             { id: 1, text: 'Mulai terapi intensif di rumah sakit', nextScene: 'bab4_therapy_start' },
             { id: 2, text: 'Crisis intervention dan recovery path', nextScene: 'bab4_professional_help' },
             { id: 3, text: 'Mulai belajar hidup lagi', nextScene: 'ending_recovery' }
+        ]
+    },
+
+    // ========== TEMPLATE SCENE DENGAN GAMBAR ==========
+    // Ganti scene ID, narration, dan foto path sesuai kebutuhan
+
+    // TEMPLATE 1: Background Image (latar belakang scene)
+    'template_background': {
+        chapter: 1,
+        scene: 'Tempat dengan latar belakang gambar',
+        narration: `Ini adalah template scene dengan gambar background. Kamu bisa mengganti:
+- 'template_background' dengan ID scene kamu
+- Teks narasi ini dengan cerita kamu
+- 'images/nama-gambar.jpg' dengan path gambar kamu
+- Ganti nama gambar sesuai file di folder /images`,
+        scene_description: 'Deskripsi scene ini',
+        backgroundImage: 'images/nama-gambar.jpg',  // GANTI INI: path gambar background
+        backgroundPosition: 'center',                 // Posisi: top, center, bottom, left, right
+        backgroundSize: 'cover',                      // Ukuran: cover, contain, atau 100% 100%
+        backgroundOpacity: 0.8,                       // Opacity: 0-1 (0=transparan, 1=opaque)
+        choices: [
+            { id: 1, text: 'Pilihan 1', nextScene: 'bab1_start' },
+            { id: 2, text: 'Pilihan 2', nextScene: 'bab1_start' }
+        ]
+    },
+
+    // TEMPLATE 2: Character Image (gambar karakter di scene)
+    'template_character': {
+        chapter: 1,
+        scene: 'Scene dengan karakter bergan gambar',
+        narration: `Ini template scene dengan gambar karakter. Kamu bisa lihat karakter muncul di layar dengan gambar. Ganti path di 'image' field.`,
+        scene_description: 'Karakter muncul di scene',
+        characters: [
+            {
+                name: 'Nama Karakter',
+                description: 'Deskripsi karakter',
+                image: 'images/nama-karakter.png',    // GANTI INI: path gambar karakter (PNG untuk transparansi)
+                position: 'left'                       // Posisi: left, center, right
+            }
+        ],
+        dialog: {
+            character: 'Nama Karakter',
+            text: 'Dialog karakter dalam scene ini.'
+        },
+        choices: [
+            { id: 1, text: 'Pilihan 1', nextScene: 'bab1_start' },
+            { id: 2, text: 'Pilihan 2', nextScene: 'bab1_start' }
+        ]
+    },
+
+    // TEMPLATE 3: Multiple Images/Gallery (beberapa gambar dengan caption)
+    'template_gallery': {
+        chapter: 1,
+        scene: 'Scene dengan gallery gambar (flashback/memories)',
+        narration: `Ini template dengan beberapa gambar sekaligus, cocok untuk flashback atau menampilkan multiple memories. Setiap gambar bisa punya caption.`,
+        scene_description: 'Gallery memories atau flashback',
+        images: [
+            {
+                src: 'images/gambar-1.jpg',           // GANTI: path gambar pertama
+                alt: 'Deskripsi alt gambar 1',
+                caption: 'Judul atau deskripsi gambar 1'
+            },
+            {
+                src: 'images/gambar-2.jpg',           // GANTI: path gambar kedua
+                alt: 'Deskripsi alt gambar 2',
+                caption: 'Judul atau deskripsi gambar 2'
+            },
+            {
+                src: 'images/gambar-3.jpg',           // GANTI: path gambar ketiga
+                alt: 'Deskripsi alt gambar 3',
+                caption: 'Judul atau deskripsi gambar 3'
+            }
+        ],
+        choices: [
+            { id: 1, text: 'Pilihan 1', nextScene: 'bab1_start' },
+            { id: 2, text: 'Pilihan 2', nextScene: 'bab1_start' }
+        ]
+    },
+
+    // TEMPLATE 4: Background + Character (gabung dua)
+    'template_bg_char': {
+        chapter: 1,
+        scene: 'Scene dengan background + karakter',
+        narration: `Ini template dengan background scene PLUS karakter yang muncul. Kombinasi paling natural untuk visual storytelling.`,
+        scene_description: 'Lokasi dengan karakter',
+        backgroundImage: 'images/background.jpg',     // GANTI: path background
+        backgroundPosition: 'center',
+        backgroundSize: 'cover',
+        characters: [
+            {
+                name: 'Nama Karakter',
+                description: 'Deskripsi karakter',
+                image: 'images/karakter.png',          // GANTI: path karakter
+                position: 'right'
+            }
+        ],
+        dialog: {
+            character: 'Nama Karakter',
+            text: 'Karakter berbicara di depan background.'
+        },
+        choices: [
+            { id: 1, text: 'Pilihan 1', nextScene: 'bab1_start' },
+            { id: 2, text: 'Pilihan 2', nextScene: 'bab1_start' }
+        ]
+    },
+
+    // TEMPLATE 5: Scene dengan Background + Gallery
+    'template_bg_gallery': {
+        chapter: 1,
+        scene: 'Scene dengan background + gallery gambar',
+        narration: `Template lengkap dengan background scene dan beberapa gambar gallery di dalamnya. Untuk scene kompleks dengan banyak visual.`,
+        scene_description: 'Kompleks visual dengan background dan gallery',
+        backgroundImage: 'images/background.jpg',     // GANTI: path background
+        backgroundOpacity: 0.6,
+        images: [
+            {
+                src: 'images/memory-1.jpg',            // GANTI: path gambar
+                alt: 'Memory 1',
+                caption: 'Penjelasan gambar 1'
+            },
+            {
+                src: 'images/memory-2.jpg',            // GANTI: path gambar
+                alt: 'Memory 2',
+                caption: 'Penjelasan gambar 2'
+            }
+        ],
+        choices: [
+            { id: 1, text: 'Pilihan 1', nextScene: 'bab1_start' },
+            { id: 2, text: 'Pilihan 2', nextScene: 'bab1_start' }
         ]
     }
 };

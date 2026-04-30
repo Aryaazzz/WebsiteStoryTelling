@@ -10,6 +10,8 @@ class StoryGame {
         this.visited = new Set();
         this.history = [];
         this.endingReached = null;
+        this.typewriterTimeouts = [];  // Track typewriter timeouts
+        this.sceneTimeouts = [];        // Track scene timeouts
         
         // Initialize from localStorage if exists
         this.loadProgress();
@@ -46,6 +48,9 @@ class StoryGame {
             return;
         }
 
+        // Cancel all previous timeouts and typewriter effects
+        this.cancelAllTimeouts();
+
         this.currentScene = sceneId;
         this.visited.add(sceneId);
         this.history.push(sceneId);
@@ -69,40 +74,67 @@ class StoryGame {
         this.saveProgress();
     }
 
+    cancelAllTimeouts() {
+        this.typewriterTimeouts.forEach(timeoutId => clearTimeout(timeoutId));
+        this.sceneTimeouts.forEach(timeoutId => clearTimeout(timeoutId));
+        this.typewriterTimeouts = [];
+        this.sceneTimeouts = [];
+    }
+
     showScene(scene) {
         // Show chapter display
         document.getElementById('chapter-display').textContent = `Bab ${scene.chapter}`;
 
-        // Set scene background
+        // Set scene background (color gradient default)
         this.setSceneBackground(scene.scene_description || scene.scene);
+        
+        // Set background image jika ada
+        if (scene.backgroundImage) {
+            this.setSceneBackgroundImage(scene);
+        }
+        
+        // Display character images jika ada
+        if (scene.characters && scene.characters.length > 0) {
+            scene.characters.forEach(char => this.displayCharacterImage(char));
+        }
 
-        // Display narration with typewriter effect
+        // Display narration with typewriter effect, then show dialog and choices
         const narrationText = document.getElementById('narration-text');
-        this.typewriterEffect(narrationText, scene.narration);
+        this.typewriterEffect(narrationText, scene.narration, 15, () => {
+            // Display gallery images jika ada
+            if (scene.images && scene.images.length > 0) {
+                this.displaySceneImages(scene);
+            }
+            
+            // Callback when typewriter finishes
+            
+            // Display dialog if exists
+            if (scene.dialog) {
+                const dialogTimeout = setTimeout(() => {
+                    this.showDialog(scene.dialog.character, scene.dialog.text);
+                }, 500);
+                this.sceneTimeouts.push(dialogTimeout);
+            }
 
-        // Display dialog if exists
-        if (scene.dialog) {
-            setTimeout(() => {
-                this.showDialog(scene.dialog.character, scene.dialog.text);
-            }, 1000);
-        }
+            // Display choices
+            if (scene.choices) {
+                const choicesTimeout = setTimeout(() => {
+                    this.displayChoices(scene.choices);
+                }, scene.dialog ? 1500 : 500);
+                this.sceneTimeouts.push(choicesTimeout);
+            }
 
-        // Display choices
-        if (scene.choices) {
-            setTimeout(() => {
-                this.displayChoices(scene.choices);
-            }, 2000 + (scene.narration.length * 15));
-        }
-
-        // Display checkpoint if exists
-        if (scene.checkpoint) {
-            setTimeout(() => {
-                this.showCheckpoint(scene.checkpoint);
-            }, 3000 + (scene.narration.length * 15));
-        }
+            // Display checkpoint if exists
+            if (scene.checkpoint) {
+                const checkpointTimeout = setTimeout(() => {
+                    this.showCheckpoint(scene.checkpoint);
+                }, scene.choices ? 2500 : 1500);
+                this.sceneTimeouts.push(checkpointTimeout);
+            }
+        });
     }
 
-    typewriterEffect(element, text, speed = 15) {
+    typewriterEffect(element, text, speed = 15, callback = null) {
         element.textContent = '';
         let index = 0;
 
@@ -110,7 +142,11 @@ class StoryGame {
             if (index < text.length) {
                 element.textContent += text.charAt(index);
                 index++;
-                setTimeout(type, speed);
+                const timeoutId = setTimeout(type, speed);
+                this.typewriterTimeouts.push(timeoutId);
+            } else {
+                // Typewriter finished, call callback if provided
+                if (callback) callback();
             }
         };
 
@@ -210,6 +246,113 @@ class StoryGame {
         }
     }
 
+    // Fungsi untuk set background image dari scene data
+    setSceneBackgroundImage(scene) {
+        const sceneImage = document.getElementById('scene-image');
+        
+        if (scene.backgroundImage) {
+            sceneImage.style.backgroundImage = `url('${scene.backgroundImage}')`;
+            sceneImage.style.backgroundPosition = scene.backgroundPosition || 'center';
+            sceneImage.style.backgroundSize = scene.backgroundSize || 'cover';
+            sceneImage.style.backgroundRepeat = 'no-repeat';
+            sceneImage.style.backgroundAttachment = 'fixed';
+            
+            // Set opacity jika ada
+            if (scene.backgroundOpacity) {
+                sceneImage.style.opacity = scene.backgroundOpacity;
+            }
+        }
+    }
+
+    // Fungsi untuk display character image
+    displayCharacterImage(character) {
+        if (!character.image) return;
+        
+        const charContainer = document.getElementById('character-images-container');
+        
+        // Buat container jika belum ada
+        if (!charContainer) {
+            const newContainer = document.createElement('div');
+            newContainer.id = 'character-images-container';
+            newContainer.className = 'character-images-container';
+            
+            const narrationContainer = document.getElementById('narration-container');
+            if (narrationContainer) {
+                narrationContainer.insertBefore(newContainer, narrationContainer.firstChild);
+            }
+        }
+
+        const characterImg = document.createElement('img');
+        characterImg.src = character.image;
+        characterImg.alt = character.name;
+        characterImg.className = `character-image character-${character.position || 'right'}`;
+        characterImg.style.maxHeight = '400px';
+        characterImg.style.maxWidth = '300px';
+        characterImg.style.objectFit = 'contain';
+        
+        document.getElementById('character-images-container').appendChild(characterImg);
+    }
+
+    // Fungsi untuk display gallery images
+    displaySceneImages(scene) {
+        if (!scene.images || scene.images.length === 0) return;
+        
+        const imagesContainer = document.createElement('div');
+        imagesContainer.className = 'scene-images-gallery';
+        imagesContainer.style.cssText = `
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+        `;
+        
+        scene.images.forEach(img => {
+            const imgWrapper = document.createElement('div');
+            imgWrapper.className = 'image-item';
+            imgWrapper.style.textAlign = 'center';
+            
+            const imgElement = document.createElement('img');
+            imgElement.src = img.src;
+            imgElement.alt = img.alt;
+            imgElement.className = 'gallery-img';
+            imgElement.style.cssText = `
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 8px;
+                transition: transform 0.3s ease;
+                cursor: pointer;
+            `;
+            
+            imgElement.onmouseover = () => imgElement.style.transform = 'scale(1.05)';
+            imgElement.onmouseout = () => imgElement.style.transform = 'scale(1)';
+            
+            imgWrapper.appendChild(imgElement);
+            
+            if (img.caption) {
+                const caption = document.createElement('p');
+                caption.textContent = img.caption;
+                caption.style.cssText = `
+                    margin-top: 10px;
+                    font-size: 0.9rem;
+                    color: #cbd5e1;
+                    font-style: italic;
+                `;
+                imgWrapper.appendChild(caption);
+            }
+            
+            imagesContainer.appendChild(imgWrapper);
+        });
+        
+        const narrationContainer = document.getElementById('narration-container');
+        if (narrationContainer) {
+            narrationContainer.appendChild(imagesContainer);
+        }
+    }
+
     updateProgress() {
         const totalScenes = 93; // Total scenes di story.js
         const progress = Math.min((this.visited.size / totalScenes) * 100, 95);
@@ -224,6 +367,20 @@ class StoryGame {
         document.getElementById('choices').innerHTML = '';
         document.getElementById('dialog-box').classList.add('hidden');
         document.getElementById('checkpoint').classList.add('hidden');
+        
+        // Clear image containers
+        const charContainer = document.getElementById('character-images-container');
+        if (charContainer) charContainer.innerHTML = '';
+        
+        const galeryContainers = document.querySelectorAll('.scene-images-gallery');
+        galeryContainers.forEach(container => container.remove());
+        
+        // Reset background image opacity
+        const sceneImage = document.getElementById('scene-image');
+        if (sceneImage) {
+            sceneImage.style.opacity = '1';
+            sceneImage.style.backgroundImage = 'none';
+        }
     }
 
     animateElement(element, delay = 0) {
@@ -238,6 +395,9 @@ class StoryGame {
     }
 
     restart() {
+        // Cancel all timeouts
+        this.cancelAllTimeouts();
+        
         this.currentScene = 'bab1_start';
         this.chapter = 1;
         this.choices = [];
